@@ -6,7 +6,7 @@ const DiagnoseHistory = () => {
   
     <>
     <Structure>
-      <div className='h-[673px]'></div>
+      <div className='h-[520px]'></div>
     </Structure>
     </>
   )

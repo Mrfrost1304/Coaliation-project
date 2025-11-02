@@ -4,7 +4,7 @@ const DiagnosticList = () => {
   return (
   <>
   <Structure>
-    <div className="min-h-[349px]">
+    <div className="min-h-[400px]">
 
     </div>
   </Structure>

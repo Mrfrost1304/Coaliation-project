@@ -7,10 +7,7 @@ import DiagnosticList from "./Components/DignosticList/DiagnosticList";
 import LabResult from "./Components/RightSide/LabResult";
 
 const App = () => {
-  const { 
-    loading, 
-    error
-  } = usePatientStore();
+  const { loading, error } = usePatientStore();
 
   if (loading) return "Loading...";
   if (error) return "Error loading data";
@@ -18,36 +15,22 @@ const App = () => {
   return (
     <>
       <Navbar />
-      <div className="w-full flex justify-center items-start px-2 lg:px-0">
-        <div className="
-          grid w-full lg:w-[98%]
-          grid-cols-1 
-          lg:grid-cols-[367px_1fr_367px]
-          auto-rows-min
-          items-start
-          gap-x-8 gap-y-6
-        ">
+      <div className="w-full flex flex-col lg:flex-row justify-center items-start px-5 lg:px-5 pt-2 gap-6 lg:gap-10">
+        {/* Sidebar - Mobile First */}
+        <div className="order-1 lg:order-0 w-full lg:w-[376px] lg:h-[1050px]">
+          <Sidebar />
+        </div>
 
-          {/* Left Sidebar */}
-          <div className="row-start-1 row-end-3 col-start-1 col-end-2 self-start h-fit">
-            <Sidebar />
-          </div>
+        {/* Middle Section */}
+        <div className="order-3 lg:order-0 w-full lg:w-[766px] h-auto lg:h-[1050px] flex flex-col gap-6 lg:gap-10">
+          <DiagnoseHistory />
+          <DiagnosticList />
+        </div>
 
-          {/* Middle Content */}
-          <div className="row-start-1 row-end-2">
-            <DiagnoseHistory />
-          </div>
-          <div className="row-start-2 row-end-3">
-            <DiagnosticList></DiagnosticList>
-          </div>
-
-          {/* Right Sidebar */}
-          <div className="row-start-1 row-end-2">
-            <DocDetailsSection />
-          </div>
-          <div className="row-start-2 row-end-3">
-           <LabResult></LabResult>
-          </div>
+        {/* Right Section */}
+        <div className="order-2 lg:order-0 w-full lg:w-[376px] h-auto lg:h-[1050px] flex flex-col gap-6 lg:gap-10">
+          <DocDetailsSection />
+          <LabResult />
         </div>
       </div>
     </>

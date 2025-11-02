@@ -10,7 +10,7 @@ const Sidebar = () => {
     <>
       <Structure>
       <h2 className="pb-6 pt-2 font-bold text-[24px]">Patients</h2>
-        <div className=" max-h-[1054px] overflow-y-auto">
+        <div className="max-h-[300px] lg:max-h-[920px] overflow-y-auto">
        
 
           <ul className="space-y-1">

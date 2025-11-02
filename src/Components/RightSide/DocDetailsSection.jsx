@@ -28,7 +28,7 @@ const DocDetailsSection = () => {
   return (
     <>
       <Structure>
-        <div className="flex flex-col justify-center items-center p-2 min-h-[740px] ">
+        <div className="flex flex-col justify-center items-center p-2 min-h-[600px] ">
           <img
             src={selectedPatient.profile_picture}
             alt="Doctor Profile"

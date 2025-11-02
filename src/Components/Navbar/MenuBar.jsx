@@ -17,14 +17,14 @@ const MenuBar = () => {
     ];
     
     return (
-        <div className='flex items-center gap-4'>
+        <div className='flex items-center gap-2 lg:gap-4 overflow-x-auto lg:overflow-visible'>
             {menuItems.map((item, index) => {
                 const isActive = item.name === activeItem;
                 return (
                     <div
                         key={index}
                         onClick={() => setActiveItem(item.name)}
-                        className={`flex items-center gap-2 px-4 py-2 rounded-full cursor-pointer transition-colors ${
+                        className={`flex items-center gap-1 lg:gap-2 px-2 lg:px-4 py-2 rounded-full cursor-pointer transition-colors ${
                             isActive
                                 ? 'bg-teal-500 text-gray-900'
                                 : 'text-gray-600 hover:text-gray-900'
@@ -33,9 +33,9 @@ const MenuBar = () => {
                         <img 
                             src={item.icon} 
                             alt={item.name} 
-                            className={`w-5 h-5 ${isActive ? 'brightness-0' : ''}`}
+                            className={`w-4 h-4 lg:w-5 lg:h-5 ${isActive ? 'brightness-0' : ''}`}
                         />
-                        <span className='body-emphasized-14'>{item.name}</span>
+                        <span className='body-emphasized-14 text-xs lg:text-sm whitespace-nowrap'>{item.name}</span>
                     </div>
                 );
             })}
