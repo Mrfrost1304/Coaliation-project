@@ -9,7 +9,7 @@ const LabResult = () => {
    <Structure>
     <div className=''>
     <h1 className='pb-6 pt-2 font-bold text-[24px]'>Lab Results</h1>
-    <div className='max-h-[245px] overflow-y-auto'>
+    <div className='h-[245px] overflow-y-auto'>
       {labResults.length === 0 ? (
         <p className='text-gray-500'>No lab results available.</p>
       ) : (
