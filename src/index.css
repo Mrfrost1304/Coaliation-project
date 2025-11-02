@@ -1,0 +1,64 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap');
+
+
+
+
+@import "tailwindcss";
+body {
+  background: #f6f7f8 0% 0% no-repeat padding-box;
+  opacity: 1;
+}
+
+
+
+/* ✅ WebKit Browsers (Chrome, Safari, Edge) */
+::-webkit-scrollbar {
+  width: 6px; /* Slightly thicker for smoother grip */
+}
+
+::-webkit-scrollbar-button,
+::-webkit-scrollbar-corner {
+  display: none !important; /* Removes arrows + corner */
+}
+
+::-webkit-scrollbar-track {
+  background: #e5e5e5; /* Light gray track */
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #000; /* Black thumb */
+  border-radius: 50px; /* Rounded */
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.85);
+}
+
+::-webkit-scrollbar-thumb:active {
+  background: rgba(0, 0, 0, 0.95);
+}
+
+/* ✅ Firefox Support */
+* {
+  scrollbar-width: thin; /* Thin scrollbar */
+  scrollbar-color: #000 #e5e5e5; /* Thumb color | Track color */
+}
+
+.body-emphasized-14 {
+  font-family: Manrope, sans-serif;
+  font-weight: bold;
+  font-size: 14px;
+  line-height: 19px;
+  letter-spacing: 0px;
+  color: #072635;
+}
+.body-secondary-14 {
+  font-family: Manrope, sans-serif;
+  font-weight: 'Regular';/* Regular */
+  font-size: 14px;
+  line-height: 19px;
+  letter-spacing: 0px;
+  color: #707070;
+}
+
