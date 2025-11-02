@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import axios from "axios";
 
 export function usePatients() {
   const [patients, setPatients] = useState([]);
@@ -10,18 +11,15 @@ export function usePatients() {
 
     async function fetchPatients() {
       try {
-        const res = await fetch("https://fedskillstest.coalitiontechnologies.workers.dev", {
+        const response = await axios.get("https://fedskillstest.coalitiontechnologies.workers.dev", {
           headers: {
             "Authorization": `Basic ${auth}`,
           }
         });
 
-        if (!res.ok) throw new Error("Failed to fetch patient data");
-
-        const data = await res.json();
-        setPatients(data);
+        setPatients(response.data);
       } catch (err) {
-        setError(err.message);
+        setError(err.response?.data?.message || err.message || "Failed to fetch patient data");
       } finally {
         setLoading(false);
       }

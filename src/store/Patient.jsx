@@ -1,4 +1,5 @@
 import { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import axios from 'axios';
 
 // Create Patient Context
 const PatientContext = createContext(null);
@@ -17,18 +18,15 @@ export const PatientProvider = ({ children }) => {
     
     try {
       const auth = btoa("coalition:skills-test");
-      const res = await fetch("https://fedskillstest.coalitiontechnologies.workers.dev", {
+      const response = await axios.get("https://fedskillstest.coalitiontechnologies.workers.dev", {
         headers: {
           "Authorization": `Basic ${auth}`,
         }
       });
 
-      if (!res.ok) throw new Error("Failed to fetch patient data");
-
-      const data = await res.json();
-      setPatients(data);
+      setPatients(response.data);
     } catch (err) {
-      setError(err.message);
+      setError(err.response?.data?.message || err.message || "Failed to fetch patient data");
     } finally {
       setLoading(false);
     }

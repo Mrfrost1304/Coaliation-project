@@ -15,20 +15,11 @@ const LabResult = () => {
       ) : (
         <ul className='space-y-4'>
           {labResults.map((result, index) => (
-            <li key={index} className='flex justify-between items-center p-4 border rounded-lg'>
-              <div>
-                <h2 className='text-lg font-semibold'>{result.test_name}</h2>
-                <p className='text-sm text-gray-600'>Date: {result.date}</p>
-                <p className='text-sm text-gray-600'>Result: {result.result}</p>
-              </div>
-              <div>
-                <button className='flex items-center gap-2 bg-blue-100 text-blue-600 px-4 py-2 rounded-full'>
-
-                  <img src={download} alt="Download Icon" className='w-4 h-4' />
-                  Download
-                </button>
-              </div>
+            <li key={index} className='flex justify-between items-center mx-4'>
+             {result}
+              <img src={download} alt="download" className='cursor-pointer'/>
             </li>
+            
           ))}
         </ul>
       )}
